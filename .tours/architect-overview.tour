@@ -1,48 +1,76 @@
 {
   "$schema": "https://aka.ms/codetour-schema",
-  "title": "Forecast Accuracy — Hiring Manager Tour",
-  "description": "A concise walkthrough from business question to KPI design, report journey, and release validation.",
+  "title": "Forecast Accuracy — Senior/Lead Architecture Tour",
+  "description": "A hiring-manager walkthrough of decision framing, metric governance, architecture trade-offs, failure handling, release evidence, and interview defense.",
   "isPrimary": true,
   "steps": [
     {
-      "title": "Frame the decision problem",
-      "description": "The opening makes clear that forecast performance is multi-dimensional: scale, direction, horizon, and baseline all matter. This prevents a single headline percentage from becoming the product definition. The gotcha is presenting accuracy without the eligible population and error convention.",
-      "file": "README.md",
-      "pattern": "^# Forecast Accuracy Analytics$"
+      "title": "How to use this tour",
+      "description": "In about five minutes, follow the analytical product from decision framing through metric contracts, page outcomes, failure handling, release evidence, and interview defense. Separate observed evidence from proposed controls throughout."
     },
     {
-      "title": "Follow the user journey",
-      "description": "The page map separates quarterly strategy, monthly monitoring, and detailed diagnosis. That progression keeps executive pages legible while retaining analytical depth. The gotcha is duplicating the same dense visual canvas at every level.",
+      "title": "Establish the evidence boundary",
+      "description": "The executive brief separates observed metadata from illustrative controls and unclaimed outcomes. This matters at Senior/Lead level because architectural confidence must coexist with confidentiality and evidence discipline. The gotcha is turning a sanitized case study into an unsupported claim of authorship or impact.",
+      "file": "README.md",
+      "pattern": "^## Executive brief$"
+    },
+    {
+      "title": "Frame the decision journey",
+      "description": "The report separates quarterly direction, monthly diagnosis, and detailed investigation over one governed metric surface. Progressive disclosure protects executive clarity while preserving analytical depth. The gotcha is treating page count or visual variety as product value without an accountable decision at the end.",
       "file": "README.md",
       "pattern": "^## Experience design$"
     },
     {
-      "title": "Interrogate the KPI framework",
-      "description": "wMAPE, signed bias, RMSE, accuracy, process value add, and horizon measures answer complementary questions. Showing interpretation guardrails demonstrates analytical judgment. The gotcha is allowing positive and negative bias to cancel or comparing metrics over different populations.",
-      "file": "README.md",
-      "pattern": "^## KPI framework$"
+      "title": "Govern version, cohort, and period first",
+      "description": "The shared eligibility contract fixes grain, cutoff, restatement, partial-period, and empty-population semantics before KPI calculation. That prevents visually valid numbers from comparing different submissions or populations. The gotcha is letting a report dynamically guess the latest forecast after the agreed as-of boundary.",
+      "file": "docs/metric-contracts.md",
+      "pattern": "^## Shared eligibility contract$"
     },
     {
-      "title": "See how information density is controlled",
-      "description": "The report design defines an outcome-to-root-cause hierarchy and assigns each page one responsibility. This keeps interaction design aligned to decisions. The gotcha is using navigation and bookmarks as decoration rather than a stable state model.",
+      "title": "Interrogate alternatives and revisit triggers",
+      "description": "The ADRs record why version selection is upstream, why weighted error needs companion diagnostics, and why deployment binding is asserted. A lead can therefore defend consequences and explain when the decision should change. The gotcha is presenting a preference as permanent architecture without alternatives or a revisit signal.",
+      "file": "docs/architecture-decisions.md",
+      "pattern": "^## ADR-001"
+    },
+    {
+      "title": "Map every page to an accountable action",
+      "description": "The page contract names audience, cadence, decision, guardrail, action-owner role, and exit evidence. This turns the report from a visual catalogue into an operating product. The gotcha is hard-coding confidential thresholds or allowing a drill page to redefine the KPI it is meant to explain.",
       "file": "docs/report-design.md",
-      "pattern": "^## Information hierarchy$"
+      "pattern": "^## Page decision contract$"
     },
     {
-      "title": "Check the release gate",
-      "description": "Reconciliation, filter behavior, navigation, accessibility, performance, and environment binding are all test concerns. This makes the project more than visual design. The gotcha is validating a report only against screenshots instead of semantic and data contracts.",
-      "file": "docs/testing.md",
-      "pattern": "^## Release gate$"
-    },
-    {
-      "title": "Review a safe calculation pattern",
-      "description": "The sample DAX illustrates weighted error without exposing production formulas. It makes zero-denominator and filter-context discussions concrete. The gotcha is copying an illustrative formula before agreeing on eligibility, blank handling, and business sign conventions.",
+      "title": "Make DAX fail closed",
+      "description": "The illustrative guard consumes an upstream approved-version contract and requires an eligible closed cohort. This keeps absence, duplication, and not-ready states distinct from a valid zero. The gotcha is applying a global distinct-version count across many target periods; production validation is per target period and horizon.",
       "file": "samples/dax-patterns.md",
-      "pattern": "^# Forecast KPI patterns$"
+      "pattern": "^## Version and cohort guard$"
     },
     {
-      "title": "Close with the interview story",
-      "description": "You can now explain how the solution moves from business ambiguity to governed KPIs, a deliberate report journey, and testable release criteria. Use the semantic-model repository as the next stop when a reviewer asks about grain, relationships, or Direct Lake. Do not claim numerical business impact unless you can provide approved evidence."
+      "title": "Handle cutoff and partial-period edge cases",
+      "description": "The edge-case table specifies behavior for late submissions, zero or negative actuals, missing baselines, empty cohorts, and fiscal-period selections. Explicit failure behavior makes the metric contract testable and explainable. The gotcha is converting not-ready to zero or comparing an incomplete month with a closed one.",
+      "file": "samples/dax-patterns.md",
+      "pattern": "^## Edge-case behavior$"
+    },
+    {
+      "title": "Trace failure ownership and rollback",
+      "description": "The operating model links each foreseeable failure to decision impact, detection, mitigation, and an escalation owner, then separates report, semantic, and data rollback units. This is operational readiness rather than checklist theatre. The gotcha is claiming these proposed controls are observed production maturity.",
+      "file": "docs/operating-model.md",
+      "pattern": "^## Failure modes$"
+    },
+    {
+      "title": "Inspect the release evidence contract",
+      "description": "The release matrix makes version cutoff, cohort parity, partial periods, authorization, performance, and environment binding blocking tests with named owner roles. This gives architecture review findings teeth. The gotcha is marking a test passed without query output, trace, screenshot, or approval evidence.",
+      "file": "docs/testing.md",
+      "pattern": "^# Release-blocking test matrix$"
+    },
+    {
+      "title": "Practice the Senior/Lead defense",
+      "description": "The interview guide starts at grain and cutoff, moves through KPI portfolio and decision design, and closes with ownership, rollback, and 10× triggers. It helps a candidate explain reasoning rather than recite a dashboard tour. The gotcha is prescribing scale solutions before identifying whether rows, cardinality, concurrency, freshness, or query shape is the constraint.",
+      "file": "docs/interview-guide.md",
+      "pattern": "^## Five-minute path$"
+    },
+    {
+      "title": "Close with an evidence-safe architecture story",
+      "description": "You can now present the product as a chain from governed cohort to accountable decision, failure containment, and release evidence. Follow with the semantic-model repository for model internals and the medallion-platform repository for BRZ/SIL/GLD lineage. Keep personal ownership and business impact separate until approved evidence supports them."
     }
   ]
 }

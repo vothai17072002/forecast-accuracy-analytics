@@ -1,5 +1,18 @@
+schema_version: "1.1"
 artifact: sanitized-report-contract
 report: forecast-accuracy
+evidence:
+  observed_as_of: "2026-08-01"
+  observed_scope: aggregate_report_metadata
+  illustrative_scope:
+    - metric_contracts
+    - decision_contracts
+    - operating_controls
+    - dax_patterns
+  excluded_claims:
+    - personal_authorship
+    - production_impact
+    - team_size
 verified_snapshot:
   pages: 7
   primary_pages:
@@ -27,7 +40,35 @@ semantic_contract:
   facts:
     - forecast_actual
     - forecast_kpi
+decision_contracts:
+  read_me:
+    audience: all_consumers
+    decision: confirm_definition_version_cohort_horizon_and_as_of
+    action_owner_role: bi_product_owner
+    guardrail: deterministic_default_filter_state
+  quarterly_overview:
+    audience: planning_leadership
+    decision: prioritize_segment_or_horizon_corrective_action
+    action_owner_role: business_metric_owner
+    guardrail: closed_like_for_like_cohorts_only
+  monthly_overview:
+    audience: demand_planners
+    decision: separate_planning_signal_from_partial_or_late_actual_noise
+    action_owner_role: planning_lead
+    guardrail: partial_period_status_visible
+  forecast_accuracy_detail:
+    audience: analysts_and_data_stewards
+    decision: identify_root_driver_at_published_grain
+    action_owner_role: domain_action_owner
+    guardrail: version_horizon_and_filter_context_retained
 security:
   contains_real_data: false
   contains_report_export: false
   contains_production_dax: false
+release_guardrails:
+  - assert_one_approved_version_per_target_horizon
+  - reconcile_eligible_actual_and_forecast_cohort
+  - block_partial_period_executive_comparison
+  - verify_like_for_like_naive_baseline
+  - verify_rls_and_export_personas
+  - assert_target_semantic_model_binding

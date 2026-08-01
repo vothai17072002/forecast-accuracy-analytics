@@ -1,0 +1,33 @@
+artifact: sanitized-report-contract
+report: forecast-accuracy
+verified_snapshot:
+  pages: 7
+  primary_pages:
+    - read_me
+    - quarterly_overview
+    - monthly_overview
+    - forecast_accuracy_detail
+  visual_families:
+    - kpi_cards
+    - trend_charts
+    - horizon_comparison
+    - decomposition_tree
+    - matrices
+    - slicers
+    - navigation_actions
+    - custom_deneb_visuals
+semantic_contract:
+  shared_dimensions:
+    - calendar
+    - product
+    - warehouse
+  domain_dimensions:
+    - customer_grouping
+    - forecast_horizon
+  facts:
+    - forecast_actual
+    - forecast_kpi
+security:
+  contains_real_data: false
+  contains_report_export: false
+  contains_production_dax: false

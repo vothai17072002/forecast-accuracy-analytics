@@ -1,0 +1,48 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Forecast Accuracy — Hiring Manager Tour",
+  "description": "A concise walkthrough from business question to KPI design, report journey, and release validation.",
+  "isPrimary": true,
+  "steps": [
+    {
+      "title": "Frame the decision problem",
+      "description": "The opening makes clear that forecast performance is multi-dimensional: scale, direction, horizon, and baseline all matter. This prevents a single headline percentage from becoming the product definition. The gotcha is presenting accuracy without the eligible population and error convention.",
+      "file": "README.md",
+      "pattern": "^# Forecast Accuracy Analytics$"
+    },
+    {
+      "title": "Follow the user journey",
+      "description": "The page map separates quarterly strategy, monthly monitoring, and detailed diagnosis. That progression keeps executive pages legible while retaining analytical depth. The gotcha is duplicating the same dense visual canvas at every level.",
+      "file": "README.md",
+      "pattern": "^## Experience design$"
+    },
+    {
+      "title": "Interrogate the KPI framework",
+      "description": "wMAPE, signed bias, RMSE, accuracy, process value add, and horizon measures answer complementary questions. Showing interpretation guardrails demonstrates analytical judgment. The gotcha is allowing positive and negative bias to cancel or comparing metrics over different populations.",
+      "file": "README.md",
+      "pattern": "^## KPI framework$"
+    },
+    {
+      "title": "See how information density is controlled",
+      "description": "The report design defines an outcome-to-root-cause hierarchy and assigns each page one responsibility. This keeps interaction design aligned to decisions. The gotcha is using navigation and bookmarks as decoration rather than a stable state model.",
+      "file": "docs/report-design.md",
+      "pattern": "^## Information hierarchy$"
+    },
+    {
+      "title": "Check the release gate",
+      "description": "Reconciliation, filter behavior, navigation, accessibility, performance, and environment binding are all test concerns. This makes the project more than visual design. The gotcha is validating a report only against screenshots instead of semantic and data contracts.",
+      "file": "docs/testing.md",
+      "pattern": "^## Release gate$"
+    },
+    {
+      "title": "Review a safe calculation pattern",
+      "description": "The sample DAX illustrates weighted error without exposing production formulas. It makes zero-denominator and filter-context discussions concrete. The gotcha is copying an illustrative formula before agreeing on eligibility, blank handling, and business sign conventions.",
+      "file": "samples/dax-patterns.md",
+      "pattern": "^# Forecast KPI patterns$"
+    },
+    {
+      "title": "Close with the interview story",
+      "description": "You can now explain how the solution moves from business ambiguity to governed KPIs, a deliberate report journey, and testable release criteria. Use the semantic-model repository as the next stop when a reviewer asks about grain, relationships, or Direct Lake. Do not claim numerical business impact unless you can provide approved evidence."
+    }
+  ]
+}

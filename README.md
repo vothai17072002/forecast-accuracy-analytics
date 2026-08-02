@@ -1,140 +1,108 @@
 # Forecast Accuracy Analytics
 
 [![Power BI](https://img.shields.io/badge/Power%20BI-Analytics-F2C811)](https://powerbi.microsoft.com/)
-[![Microsoft Fabric](https://img.shields.io/badge/Fabric-Direct%20Lake-742774)](https://www.microsoft.com/microsoft-fabric)
-[![Portfolio](https://img.shields.io/badge/content-sanitized-2E7D32)](#safe-portfolio-scope)
 [![Portfolio quality](https://github.com/vothai17072002/forecast-accuracy-analytics/actions/workflows/portfolio-quality.yml/badge.svg)](https://github.com/vothai17072002/forecast-accuracy-analytics/actions/workflows/portfolio-quality.yml)
 
-A decision-focused Power BI case study for measuring forecast accuracy, diagnosing bias, comparing planning horizons, and evaluating process value add.
+A Power BI case study for answering a practical question: **where is the forecast going wrong, and what should the planning team do next?**
+
+This repository explains the report design, metric rules, testing approach, and operating model. It is written for readers with different levels of technical experience; you do not need to know Power BI or supply-chain terminology to start.
 
 > [!NOTE]
-> This public portfolio version documents the problem-solving approach and design system. It does not contain company data, branding, production report files, or proprietary formulas.
+> This is a privacy-safe portfolio case study. It does not include company data, branding, production report files, or proprietary formulas.
 
-## Executive brief
+## In one minute
 
-| | Senior/Lead view |
-|---|---|
-| Problem | A single “accuracy” number can hide direction, horizon instability, aggregation bias, or failure to beat a naive baseline. |
-| Product decision | Separate strategic quarterly review, operational monthly diagnosis, and detailed root-cause analysis while sharing one governed semantic contract. |
-| Main trade-off | Rich diagnostic navigation improves explainability but increases visual-query, accessibility, and maintenance cost. |
-| Leadership control | KPI definitions, page decision rights, performance budget, release evidence, and escalation paths are explicit artifacts. |
-| Evidence boundary | Seven pages and report/model metadata are **observed** as of 2026-08-01. KPI examples, SLOs, and operating controls are **illustrative/proposed**, not claimed business outcomes. |
+A single “forecast accuracy” score rarely tells the full story. A good review also needs to show:
 
-## Business question
+- whether forecasts are consistently too high or too low;
+- whether performance changes as the forecast date gets closer;
+- which products, locations, or customer groups drive the misses;
+- whether the planning process beats a simple baseline forecast.
 
-Forecast performance is not one number. Leaders need to know whether error is improving, where bias persists, which horizon is dependable, and whether the planning process outperforms a naive baseline.
+The proposed report moves from a high-level trend to a specific cause, without placing every chart on one crowded page.
 
 ```mermaid
 flowchart LR
-    A[Actual demand] --> K[Forecast KPI facts]
-    F[Forecast versions] --> K
-    N[Naive baseline] --> K
-    K --> S[Shared semantic model]
-    S --> Q[Quarterly view]
-    S --> M[Monthly view]
-    S --> D[Diagnostic detail]
+    A[See the trend] --> B[Find the weak period]
+    B --> C[Check bias and forecast horizon]
+    C --> D[Drill into product and location]
+    D --> E[Agree the next action]
 ```
 
-## Experience design
+## Choose your path
 
-| Page | User decision |
+| If you want to... | Start here |
 |---|---|
-| Read me | Understand definitions, scope, and navigation |
-| Quarterly Overview | Assess strategic trend and quarter-over-quarter movement |
-| Monthly Overview | Identify recent deterioration, bias, and lag behavior |
-| Forecast Accuracy Detail | Investigate product, warehouse, customer group, and horizon |
-| Supporting pages | Provide drill-through and focused visual interactions |
+| Understand the idea quickly | Read this page, then [`docs/report-design.md`](docs/report-design.md) |
+| Check how the metrics are defined | [`docs/metric-contracts.md`](docs/metric-contracts.md) |
+| Review technical and architecture choices | [`docs/architecture-decisions.md`](docs/architecture-decisions.md) |
+| See how the solution is tested and operated | [`docs/testing.md`](docs/testing.md) and [`docs/operating-model.md`](docs/operating-model.md) |
+| Prepare for a project walkthrough | [`docs/interview-guide.md`](docs/interview-guide.md) |
 
-The observed report snapshot contains seven pages and 387 report objects, including layout/navigation objects. That count is a **maintainability and performance audit signal**, not a success metric: active visual-query count, interaction fan-out, render latency, accessibility, and page ownership must be budgeted explicitly.
+## Questions the report should answer
 
-## KPI framework
-
-| KPI | Why it matters | Interpretation guardrail |
-|---|---|---|
-| WAPE (often labelled “weighted MAPE”) | Divides summed absolute error by summed eligible actual volume | Govern naming and zero/negative-actual eligibility explicitly |
-| MPE / Bias | Detects systematic over- or under-forecasting | Positive and negative errors can cancel |
-| RMSE | Penalizes large misses | Sensitive to scale and outliers |
-| Forecast Accuracy | Communicates performance intuitively | Publish the exact transformation from error |
-| Process Value Add | Compares plan against a naive baseline | Baseline and horizon must be consistent |
-| Lag 0–4 accuracy | Shows stability by planning horizon | Compare like-for-like fiscal periods |
-
-## Report flow
-
-```mermaid
-journey
-    title Forecast review decision path
-    section Orient
-      Confirm definitions and filters: 5: Analyst
-    section Diagnose
-      Compare quarter and month trends: 5: Planner
-      Locate bias by horizon: 4: Planner
-    section Investigate
-      Drill to product-location detail: 5: Analyst
-    section Act
-      Prioritize recurring misses: 5: Leader
-```
-
-## Repository map
-
-| Path | Purpose |
+| Question | Report view |
 |---|---|
-| [`docs/report-design.md`](docs/report-design.md) | Page hierarchy, interactions, and visual strategy |
-| [`docs/metric-contracts.md`](docs/metric-contracts.md) | Governed definitions, populations, edge cases, owners, and actions |
-| [`docs/architecture-decisions.md`](docs/architecture-decisions.md) | Forecast/version, baseline, aggregation, and report-boundary decisions |
-| [`docs/operating-model.md`](docs/operating-model.md) | Failure modes, performance, security, release, and team decision rights |
-| [`docs/testing.md`](docs/testing.md) | Release-blocking test matrix and evidence contract |
-| [`docs/interview-guide.md`](docs/interview-guide.md) | Executive pitch, architecture walkthrough, and challenge questions |
-| [`report/page-inventory.yaml`](report/page-inventory.yaml) | Sanitized report contract |
-| [`samples/dax-patterns.md`](samples/dax-patterns.md) | Generic KPI patterns using fabricated data objects |
-| [`scripts/validate_portfolio.py`](scripts/validate_portfolio.py) | CI gate for machine contracts, links, syntax, and public-release safety |
-| [`.tours/architect-overview.tour`](.tours/architect-overview.tour) | Guided walkthrough for a hiring-manager review |
+| Is forecast performance improving? | Quarterly and monthly trend |
+| Are we usually over-forecasting or under-forecasting? | Signed bias beside absolute error |
+| How early can we make a dependable forecast? | Accuracy by forecast horizon |
+| Where are the largest recurring misses? | Product, warehouse, and customer-group detail |
+| Does planning add value? | Submitted forecast compared with a naive baseline |
 
-## Key design choices
+## Metric guide in plain language
 
-- Separate strategic quarterly review from operational monthly diagnosis.
-- Keep signed bias beside absolute-error metrics so accuracy cannot hide direction.
-- Compare the submitted forecast with a naive baseline to measure value add.
-- Use shared Calendar, Product, Warehouse, Customer Grouping, and Horizon dimensions.
-- Reserve dense detail for drill-through instead of overloading the executive overview.
-- Use narrative measures to explain changes, while preserving traceable numeric KPIs.
-
-## Quality attributes
-
-| Attribute | Design response | Evidence status |
+| Metric | Plain-language meaning | Important caution |
 |---|---|---|
-| Metric correctness | Version cutoff, eligible-actual cohort, zero-demand policy, like-for-like baseline | Contract proposed; sample logic illustrative |
-| Performance | Per-page query budget, interaction review, DAX Server Timings, fallback telemetry | Protocol proposed; production latency not disclosed |
-| Accessibility | Non-color encoding, keyboard order, alt text, focus visibility, screen-reader summary | Acceptance criteria proposed |
-| Reliability | Closed-period policy, binding check, last trusted semantic/Gold version, rollback | Operating contract proposed |
-| Changeability | PBIR-friendly structure, ADRs, CI validation, KPI owner approval | Portfolio CI included; production adoption not claimed |
+| WAPE | Total absolute forecast error divided by total eligible demand | High-volume items have more influence |
+| Bias / MPE | Shows whether forecasts tend to be too high or too low | Positive and negative errors can cancel each other |
+| RMSE | Gives extra weight to large misses | Results depend on the scale of the data |
+| Forecast accuracy | Converts error into an easy-to-read score | The exact formula must be published |
+| Process Value Add | Tests whether planning beats a simple baseline | Both forecasts must use the same period and horizon |
 
-## Decisions and trade-offs
+Zero demand, incomplete periods, and forecast versions can change the result significantly. Their treatment is defined explicitly in the [metric contracts](docs/metric-contracts.md), rather than hidden inside a visual.
 
-- **WAPE versus segment fairness:** volume weighting is useful at portfolio level but can hide poor low-volume segments; pair it with cohort views and signed bias, and do not conflate WAPE with row-level MAPE.
-- **Closed versus partial periods:** executive comparison uses comparable closed cohorts; incomplete-period views are clearly labelled and not mixed into trend claims.
-- **Planned versus naive baseline:** Process Value Add compares identical horizon, period, and eligibility populations.
-- **Shared model versus report-local logic:** reusable calculations stay governed; visual-only presentation logic stays in the report.
-- **Diagnostic depth versus performance:** drill paths carry detail; overview pages receive a stricter visual/query budget.
+## Report journey
 
-See [`docs/architecture-decisions.md`](docs/architecture-decisions.md) for alternatives and revisit triggers.
+The observed report structure contains seven pages. Each page has one job:
 
-## Senior/Team Lead discussion map
+1. **Read me** — explain definitions, scope, and navigation.
+2. **Quarterly overview** — show the long-term direction.
+3. **Monthly overview** — identify recent changes.
+4. **Forecast detail** — investigate the drivers of error.
+5. **Supporting and drill-through pages** — answer focused follow-up questions without overloading the overview.
 
-- Selecting the correct grain for forecast-versus-actual comparisons.
-- Avoiding misleading accuracy results when actual quantity is zero.
-- Designing horizon comparisons and fiscal period context in DAX.
-- Building a report journey from headline KPI to root-cause detail.
-- Reconciling report results to curated Gold facts and data-quality gates.
-- How KPI owners, data engineers, semantic owners, report owners, and operations share accountability.
-- How the report fails, what blocks release, and what is rolled back.
-- How the design changes at 10× data volume or concurrency without over-engineering today.
+The snapshot also contains 387 report objects, including layout and navigation elements. That is treated as a maintenance and performance risk to manage—not as a measure of success.
 
-## Related case studies
+## Design choices
+
+- Keep quarterly review separate from monthly diagnosis.
+- Show bias next to accuracy so direction is never hidden.
+- Compare the submitted forecast with a simple, consistent baseline.
+- Reuse shared Calendar, Product, Warehouse, Customer Group, and Horizon definitions.
+- Move dense detail into drill-through pages.
+- Use written explanations only when they can be traced back to numeric measures.
+
+See [architecture decisions](docs/architecture-decisions.md) for the alternatives considered and the conditions that would change these choices.
+
+## What is in the repository
+
+| Path | What you will find |
+|---|---|
+| [`docs/report-design.md`](docs/report-design.md) | Page flow, interactions, and visual design rules |
+| [`docs/metric-contracts.md`](docs/metric-contracts.md) | Metric definitions, edge cases, owners, and actions |
+| [`docs/architecture-decisions.md`](docs/architecture-decisions.md) | Decisions, alternatives, and trade-offs |
+| [`docs/operating-model.md`](docs/operating-model.md) | Reliability, security, performance, and ownership |
+| [`docs/testing.md`](docs/testing.md) | Tests required before a release |
+| [`report/page-inventory.yaml`](report/page-inventory.yaml) | Privacy-safe report structure |
+| [`samples/dax-patterns.md`](samples/dax-patterns.md) | Generic DAX examples using fabricated objects |
+| [`scripts/validate_portfolio.py`](scripts/validate_portfolio.py) | Automated structure, link, syntax, and privacy checks |
+
+## Evidence and limits
+
+The seven-page structure and aggregate metadata counts were observed through read-only metadata on **2026-08-01**. The metric examples, service targets, and operating controls are proposed design patterns; they are not claims of production performance or business impact.
+
+## Related projects
 
 - [Shared Control Tower Semantic Model](https://github.com/vothai17072002/supply-chain-control-tower-semantic-model)
 - [Inventory Health Control Tower](https://github.com/vothai17072002/inventory-health-control-tower)
 - [Fabric Medallion Supply Chain Platform](https://github.com/vothai17072002/fabric-medallion-supply-chain-platform)
-
-## Safe portfolio scope
-
-The structure and aggregate artifact counts were observed through read-only Fabric/Power BI metadata. All examples and labels are generalized, and no business records or operational endpoints are included. The repository demonstrates reasoning and controls; it does not assert individual authorship, team size, adoption, savings, or KPI improvement without approved evidence.
